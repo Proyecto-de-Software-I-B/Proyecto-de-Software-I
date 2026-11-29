@@ -1,0 +1,24 @@
+# Archivos del sistema operativo (Windows / macOS)
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
+
+# Editores y entornos locales
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.idea/
+*.log
+
+# Dependencias o herramientas (por si agregas paquetes o build tools)
+node_modules/
+.bun/
+dist/
+build/
+
+# Variables de entorno / secretos
+.env
+.env.local
