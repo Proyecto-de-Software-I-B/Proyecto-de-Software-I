@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catálogo Artesanal | Divina Selva</title>
+  <link rel="stylesheet" href="catalogo.css" />
+</head>
+<body>
+  <header class="encabezado">
+    <h1>Catálogo de Productos Artesanales</h1>
+    <p>Elaboración local y natural con identidad amazónica</p>
+  </header>
+
+  <nav class="filtros" aria-label="Filtrar por categoría">
+    <button class="filtro-btn activo" data-categoria="todos">Todos</button>
+    <button class="filtro-btn" data-categoria="jabones">Jabones artesanales</button>
+    <button class="filtro-btn" data-categoria="cosmetica">Cosmética natural</button>
+    <button class="filtro-btn" data-categoria="accesorios">Accesorios</button>
+  </nav>
+
+  <main id="contenedor-catalogo" class="grid-catalogo"></main>
+
+  <script src="catalogo.js"></script>
+</body>
+</html>
