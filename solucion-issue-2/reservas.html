@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reservas de Citas | Divina Selva</title>
+  <link rel="icon" href="../img/favicon.png" type="image/png">
+  <link rel="stylesheet" href="../css/estilos.css">
+  <style>
+    .reservas-contenedor {
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 25px;
+      background: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+    .campo {
+      display: flex;
+      flex-direction: column;
+    }
+    .campo label {
+      font-weight: bold;
+      margin-bottom: 6px;
+      color: #2d4a3e;
+    }
+    .campo input, .campo select, .campo textarea {
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 15px;
+    }
+    .btn-reservar {
+      background-color: #2d6a4f;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: bold;
+    }
+    .btn-reservar:hover { background-color: #1b4332; }
+    .lista-citas { margin-top: 35px; }
+    .tarjeta-cita {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px;
+      margin-bottom: 12px;
+      border-left: 5px solid #2d6a4f;
+      background: #f4f9f6;
+      border-radius: 6px;
+    }
+    .btn-cancelar {
+      background-color: #d9534f;
+      color: white;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .alerta {
+      padding: 12px;
+      margin-bottom: 15px;
+      border-radius: 6px;
+      display: none;
+      font-weight: bold;
+    }
+    .alerta.exito { background: #d4edda; color: #155724; display: block; }
+    .alerta.error { background: #f8d7da; color: #721c24; display: block; }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="../index.html">Inicio</a>
+      <a href="../nosotros.html">Nosotros</a>
+      <a href="../servicios.html">Servicios</a>
+      <a href="../galeria.html">Galería</a>
+      <a href="reservas.html" class="activo">Reservas</a>
+      <a href="../contacto.html">Contacto</a>
+    </nav>
+  </header>
+
+  <main class="reservas-contenedor">
+    <h1>Reserva tu Experiencia en Divina Selva</h1>
+    <p>Agenda tu sesión de bienestar o terapia natural. Tus citas quedarán guardadas automáticamente.</p>
+
+    <div id="mensaje-alerta" class="alerta"></div>
+
+    <form id="form-reserva">
+      <div class="form-grid">
+        <div class="campo">
+          <label for="nombre">Nombre completo *</label>
+          <input type="text" id="nombre" required placeholder="Ej. María Gómez">
+        </div>
+        <div class="campo">
+          <label for="telefono">Teléfono / WhatsApp *</label>
+          <input type="tel" id="telefono" required placeholder="Ej. 310 555 1234">
+        </div>
+        <div class="campo">
+          <label for="servicio">Servicio / Terapia *</label>
+          <select id="servicio" required>
+            <option value="">Selecciona un servicio...</option>
+            <option value="Masaje con Ungüento de Açaí">Masaje con Ungüento de Açaí</option>
+            <option value="Ritual Facial con Jabón de Açaí">Ritual Facial con Jabón de Açaí</option>
+            <option value="Aromaterapia con Velas Naturales">Aromaterapia con Velas Naturales</option>
+            <option value="Circuito Completo Divina Selva">Circuito Completo Divina Selva</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="fecha">Fecha de la cita *</label>
+          <input type="date" id="fecha" required>
+        </div>
+        <div class="campo">
+          <label for="hora">Hora disponible *</label>
+          <select id="hora" required>
+            <option value="">Selecciona una hora...</option>
+            <option value="09:00">09:00 AM</option>
+            <option value="11:00">11:00 AM</option>
+            <option value="14:00">02:00 PM</option>
+            <option value="16:00">04:00 PM</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="campo" style="margin-bottom: 18px;">
+        <label for="notas">Observaciones adicionales (opcional)</label>
+        <textarea id="notas" rows="2" placeholder="Alergias, preferencias de aroma, etc."></textarea>
+      </div>
+
+      <button type="submit" class="btn-reservar">Confirmar Reserva</button>
+    </form>
+
+    <section class="lista-citas">
+      <h2>Mis Citas Agendadas</h2>
+      <div id="contenedor-citas"></div>
+    </section>
+  </main>
+
+  <script src="reservas.js"></script>
+</body>
+</html>

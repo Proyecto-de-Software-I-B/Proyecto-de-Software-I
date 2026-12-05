@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Widget de Contacto Directo - Divina Selva</title>
+  <style>
+    /* Estilos encapsulados del widget flotante Divina Selva */
+    .ds-wa-widget {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 9999;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    /* Ventana de chat emergente */
+    .ds-wa-box {
+      display: none;
+      width: 320px;
+      background: #ffffff;
+      border-radius: 16px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18);
+      overflow: hidden;
+      margin-bottom: 14px;
+      border: 1px solid #e2ece6;
+      animation: dsFadeIn 0.25s ease-out;
+    }
+
+    .ds-wa-box.active {
+      display: block;
+    }
+
+    @keyframes dsFadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .ds-wa-header {
+      background: linear-gradient(135deg, #1b5e20, #2e7d32);
+      color: #ffffff;
+      padding: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .ds-wa-header-info h4 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .ds-wa-header-info span {
+      font-size: 12px;
+      color: #c8e6c9;
+    }
+
+    .ds-wa-close {
+      background: none;
+      border: none;
+      color: #ffffff;
+      font-size: 20px;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .ds-wa-body {
+      padding: 16px;
+      background-color: #f4f7f5;
+    }
+
+    .ds-wa-message {
+      background: #ffffff;
+      padding: 12px 14px;
+      border-radius: 12px 12px 12px 2px;
+      font-size: 13.5px;
+      color: #2c3e50;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+      margin-bottom: 12px;
+      line-height: 1.4;
+    }
+
+    .ds-wa-options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .ds-wa-option-btn {
+      background: #ffffff;
+      border: 1px solid #25d366;
+      color: #1b5e20;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      text-align: left;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      display: block;
+    }
+
+    .ds-wa-option-btn:hover {
+      background: #25d366;
+      color: #ffffff;
+    }
+
+    /* Botón flotante principal */
+    .ds-wa-trigger {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .ds-wa-label {
+      background: #ffffff;
+      color: #1b5e20;
+      padding: 8px 14px;
+      border-radius: 20px;
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+      border: 1px solid #e0e0e0;
+    }
+
+    .ds-wa-btn {
+      width: 58px;
+      height: 58px;
+      background-color: #25d366;
+      border-radius: 50%;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(37, 211, 102, 0.4);
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .ds-wa-btn:hover {
+      background-color: #1ebe5d;
+      transform: scale(1.07);
+    }
+
+    .ds-wa-btn svg {
+      width: 32px;
+      height: 32px;
+      fill: #ffffff;
+    }
+
+    @media (max-width: 480px) {
+      .ds-wa-box { width: 290px; }
+      .ds-wa-label { display: none; }
+      .ds-wa-widget { bottom: 16px; right: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Módulo independiente: Widget flotante de contacto directo Divina Selva -->
+  <div class="ds-wa-widget" id="divinaSelvaWidget">
+    
+    <!-- Caja de atención rápida -->
+    <div class="ds-wa-box" id="dsWaBox">
+      <div class="ds-wa-header">
+        <div class="ds-wa-header-info">
+          <h4>Divina Selva</h4>
+          <span>En línea • Atención directa</span>
+        </div>
+        <button class="ds-wa-close" id="dsWaClose" aria-label="Cerrar chat">&times;</button>
+      </div>
+      
+      <div class="ds-wa-body">
+        <div class="ds-wa-message">
+          ¡Hola! Bienvenido a <strong>Divina Selva</strong>. ¿En qué podemos asesorarte hoy? Selecciona una opción para iniciar chat:
+        </div>
+        
+        <div class="ds-wa-options">
+          <a class="ds-wa-option-btn" href="https://wa.me/573000000000?text=Hola%20Divina%20Selva,%20quisiera%20informaci%C3%B3n%20sobre%20sus%20productos%20naturales" target="_blank" rel="noopener noreferrer">
+            🌿 Consultar productos naturales (Açaí, jabones, velas)
+          </a>
+          <a class="ds-wa-option-btn" href="https://wa.me/573000000000?text=Hola%20Divina%20Selva,%20me%20gustar%C3%ADa%20agendar%20un%20servicio%20o%20tratamiento" target="_blank" rel="noopener noreferrer">
+            ✨ Información de servicios y tratamientos
+          </a>
+          <a class="ds-wa-option-btn" href="https://wa.me/573000000000?text=Hola%20Divina%20Selva,%20tengo%20una%20consulta%20general" target="_blank" rel="noopener noreferrer">
+            💬 Hablar con un asesor directamente
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Botón flotante disparador -->
+    <div class="ds-wa-trigger">
+      <span class="ds-wa-label">¿Necesitas ayuda? Escríbenos</span>
+      <button class="ds-wa-btn" id="dsWaToggle" aria-label="Abrir contacto directo de WhatsApp">
+        <svg viewBox="0 0 32 32">
+          <path d="M16.004 3.2c-7.06 0-12.8 5.74-12.8 12.8 0 2.256.59 4.46 1.71 6.404L3.1 29.02l6.79-1.78a12.74 12.74 0 0 0 6.114 1.56h.005c7.058 0 12.798-5.74 12.798-12.8 0-3.42-1.332-6.635-3.75-9.052A12.716 12.716 0 0 0 16.004 3.2zm0 23.436h-.004a10.61 10.61 0 0 1-5.408-1.48l-.388-.23-4.028 1.056 1.075-3.927-.252-.402a10.593 10.593 0 0 1-1.628-5.653c0-5.862 4.77-10.632 10.636-10.632 2.84 0 5.51 1.107 7.518 3.116a10.564 10.564 0 0 1 3.113 7.52c0 5.863-4.77 10.632-10.634 10.632zm5.833-7.963c-.32-.16-1.892-.934-2.185-1.04-.293-.107-.506-.16-.72.16-.213.32-.826 1.04-1.013 1.253-.186.214-.373.24-.693.08-.32-.16-1.35-.498-2.572-1.588-.95-.848-1.592-1.895-1.778-2.215-.187-.32-.02-.493.14-.652.144-.143.32-.373.48-.56.16-.187.213-.32.32-.533.106-.214.053-.4-.027-.56-.08-.16-.72-1.733-.986-2.373-.26-.624-.524-.54-.72-.55l-.613-.01c-.213 0-.56.08-.853.4-.293.32-1.12 1.093-1.12 2.666 0 1.573 1.146 3.093 1.306 3.306.16.214 2.256 3.445 5.465 4.83.763.33 1.36.527 1.824.674.766.244 1.464.2
+          
